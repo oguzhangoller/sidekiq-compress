@@ -12,7 +12,7 @@ module Sidekiq::Compress
       end
 
       compress_indexes = job_class.sidekiq_compress_params[0][:index] rescue []
-      msg["args"] = Sidekiq::Compres::CompressParams.call(msg["args"], compress_indexes)
+      msg["args"] = Sidekiq::Compress::CompressParams.call(msg["args"], compress_indexes)
       yield
     end
   end

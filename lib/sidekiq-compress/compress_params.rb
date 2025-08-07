@@ -12,7 +12,7 @@ module Sidekiq::Compress
 
     def self.compress_by_index(params, compress_indexes)
       compress_indexes.each do |index|
-        raise "Parameter at index #{index} must be a string!" unless params[index].class == String
+        raise InvalidParameterError, "Parameter at index #{index} must be a string!" unless params[index].class == String
 
         params[index] = Base64.encode64(Zstd.compress(params[index]))
       end
